@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💪 Motivation des Tages</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4F46E5,#7C3AED);
+    font-family:'Segoe UI',Arial,sans-serif;
+}
+
+.card{
+    width:90%;
+    max-width:750px;
+    background:white;
+    border-radius:22px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.18);
+}
+
+h1{
+    color:#4F46E5;
+    margin-bottom:10px;
+}
+
+#date{
+    color:#777;
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+#quote{
+    font-size:30px;
+    font-weight:600;
+    line-height:1.6;
+    color:#222;
+    min-height:180px;
+}
+
+.footer{
+    margin-top:35px;
+    color:#999;
+    font-size:15px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>🚀 Motivation des Tages</h1>
+
+<div id="date"></div>
+
+<div id="quote"></div>
+
+<div class="footer">
+Jeder Tag bringt eine neue Chance.
+</div>
+
+</div>
+
+<script>
+
+const quotes=[
+
+"Der beste Zeitpunkt anzufangen war gestern. Der zweitbeste ist heute.",
+"Kleine Schritte führen zu großen Erfolgen.",
+"Dein Einsatz von heute bestimmt deinen Erfolg von morgen.",
+"Gib niemals auf.",
+"Jeder Tag ist eine neue Chance.",
+"Erfolg beginnt mit dem ersten Schritt.",
+"Glaube an dich.",
+"Mach heute besser als gestern.",
+"Disziplin schlägt Motivation.",
+"Fortschritt ist wichtiger als Perfektion.",
+"Bleib fokussiert.",
+"Große Ziele beginnen klein.",
+"Du kannst mehr als du denkst.",
+"Wer dranbleibt gewinnt.",
+"Mut bringt dich weiter.",
+"Erfolg ist eine Entscheidung.",
+"Jede Aufgabe bringt dich voran.",
+"Nutze deine Zeit sinnvoll.",
+"Träume groß.",
+"Fange einfach an.",
+"Jeder Erfolg beginnt mit einer Entscheidung.",
+"Sei stolz auf deinen Fortschritt.",
+"Lernen ist Wachstum.",
+"Vertraue deinem Weg.",
+"Aus Fehlern entstehen Erfahrungen.",
+"Bleibe konsequent.",
+"Heute ist dein Tag.",
+"Konzentriere dich auf Lösungen.",
+"Bleibe positiv.",
+"Du bist stärker als deine Ausreden.",
+"Erfolg liebt Ausdauer.",
+"Handle statt zu warten.",
+"Ein Prozent besser jeden Tag.",
+"Denke groß.",
+"Bleibe neugierig.",
+"Sei mutig.",
+"Der Weg ist das Ziel.",
+"Mit Geduld wächst Erfolg.",
+"Arbeite klug und konsequent.",
+"Du schaffst das.",
+"Gute Dinge brauchen Zeit.",
+"Nutze jede Gelegenheit.",
+"Erfolg entsteht täglich.",
+"Jeder Schritt zählt.",
+"Bleib in Bewegung.",
+"Du bist auf dem richtigen Weg.",
+"Erfolg beginnt im Kopf.",
+"Bleibe entschlossen.",
+"Deine Zukunft beginnt heute.",
+"Gib jeden Tag dein Bestes."
+
+];
+
+const weekdays=[
+"Sonntag",
+"Montag",
+"Dienstag",
+"Mittwoch",
+"Donnerstag",
+"Freitag",
+"Samstag"
+];
+
+function updateQuote(){
+
+const today=new Date();
+
+const start=new Date(today.getFullYear(),0,0);
+const diff=today-start;
+const day=Math.floor(diff/86400000);
+
+const quote=quotes[day % quotes.length];
+
+document.getElementById("quote").innerHTML="💬 "+quote;
+
+document.getElementById("date").innerHTML=
+"📅 "+weekdays[today.getDay()]+" · "+
+today.toLocaleDateString("de-DE");
+
+}
+
+updateQuote();
+
+setInterval(updateQuote,60000);
+
+</script>
+
+</body>
+</html>
